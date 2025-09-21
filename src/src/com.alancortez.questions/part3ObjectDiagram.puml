@@ -1,0 +1,31 @@
+@startuml
+'https://plantuml.com/object-diagram
+
+object "<u>titanic:Ship</u>" as ts{
+    shipName = "Titanic"
+    yearBuilt = "March31st,1909"
+}
+
+object "<u>mvgemini:Ship</u>" as mvgs{
+    shipName = "MVGemini"
+    yearBuilt = "May30th,1991"
+}
+
+object "<u>mvgemini:CruiseShip</u>" as mvgcs{
+    maxNumberPassengers = 100
+}
+
+mvgs <|-- mvgcs
+
+object "<u>evergiven:Ship</u>" as egs{
+    shipName = "EverGiven"
+    yearBuilt = "September25th,2018"
+}
+
+object "<u>evergiven:CargoShip</u>" as egcs{
+    cargoCapacityInTonnage = 220940
+}
+
+egs <|-- egcs
+
+@enduml

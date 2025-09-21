@@ -1,0 +1,68 @@
+@startuml
+'https://plantuml.com/object-diagram
+
+object "<u>phpDemo1:Folder</u>" as phpd1{
+    name = "php_demo1"
+}
+
+object "<u>sourceFiles:Folder</u>" as sf{
+    name = "Source Files"
+    subfolders = [phalcon, cache, public]
+    files = []
+}
+
+object "<u>includePath:Folder</u>" as ip{
+    name = "Include Path"
+    subfolders = []
+    files = []
+}
+
+object "<u>remoteFiles:Folder</u>" as rf{
+    name = "Remote Files"
+    subfolders = []
+    files = []
+}
+
+phpd1 *-- sf
+phpd1 *-- ip
+phpd1 *-- rf
+
+object "<u>phalcon:Folder</u>" as sfpha{
+    name = ".phalcon"
+    subfolders = []
+    files = []
+}
+
+object "<u>cache:Folder</u>" as sfc{
+    name = "cache"
+    subfolders = []
+    files = []
+}
+
+object "<u>public:Folder</u>" as sfp{
+    name = "public"
+    subfolders = []
+    files = [.htaccess, .htrouter.php, index.html]
+}
+
+sf *-- sfpha
+sf *-- sfc
+sf *-- sfp
+
+object "<u>.htaccess:File</u>" as sfph{
+    name = ".htaccess"
+}
+
+object "<u>htrouter:File</u>" as sfpr{
+    name = ".htrouter.php"
+}
+
+object "<u>index:File</u>" as sfpi{
+    name = "index.html"
+}
+
+sfp *-- sfph
+sfp *-- sfpr
+sfp *-- sfpi
+
+@enduml
